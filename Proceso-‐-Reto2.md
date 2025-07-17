@@ -23,7 +23,9 @@ Iniciar con el procesamiento de las mallas curriculares de la Universidad Catól
 - **Justificación de enfoque por carrera**: Comparar todas las asignaturas juntas entre carreras distintas puede generar falsos positivos. Por eso, se segmentó por carrera (ej. solo Derecho con Derecho), aumentando la precisión.
 
 **Evidencias:**
-![Evidencia - Extracción de mallas y embeddings](incluir_imagen_1_aqui)
+
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/6d3530a3-6c71-45f3-916d-a2352debad80" />
+
 
 ---
 
