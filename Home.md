@@ -1,5 +1,12 @@
 # Proyecto de Homologación Universitaria: UTPL ↔ UC
 
+**Autor:**  Jhordy Anthony Agila Saraguro   
+**Carrera:**  Computación   
+**Fecha inicio:**  Sábado 12 de Julio del 2025  
+**Fecha fin:**  Jueves 17 de Julio del 2025
+
+---
+
 Este repositorio documenta todo el proceso técnico y analítico desarrollado para asistir a estudiantes que deseen cambiarse de la Universidad Católica de Cuenca (UC) a la Universidad Técnica Particular de Loja (UTPL). El objetivo principal es comparar semánticamente las asignaturas de cada carrera y proporcionar un sistema de apoyo a la homologación.
 
 ---
