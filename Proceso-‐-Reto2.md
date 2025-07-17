@@ -137,11 +137,3 @@ Documentar y presentar todas las actividades en un informe técnico reproducible
 ## Conclusión
 
 Este informe documenta detalladamente el proceso técnico y académico desarrollado para crear una herramienta de homologación entre UC y UTPL. Se combinaron análisis semántico, estructuración tabular, automatización de cargas y una interfaz de IA conversacional para ofrecer una solución práctica a estudiantes en proceso de transición académica.
-
----
-
-## Firma
-
-**Nombre del estudiante:**  
-**Carrera:**  
-**Fecha:**  
