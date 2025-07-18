@@ -1,4 +1,3 @@
-
 # Informe Final de Actividades – Proceso de Homologación Universitaria
 
 ## Proyecto: Análisis y Comparación de Mallas Curriculares entre UC y UTPL
@@ -52,169 +51,12 @@ Iniciar con el procesamiento de las mallas curriculares de la Universidad Catól
 
 - **Creación de los dataset:**
 
-```python
+<img width="1000" height="650" alt="image" src="https://github.com/user-attachments/assets/78e52a03-1222-44fb-9513-d865ac87fcb9" />
 
-import pandas as pd
-from sentence_transformers import SentenceTransformer, util
-
-# ---------------------------- Carga de datos ---------------------------- #
-
-# Asignaturas de la UTPL - Administración de Empresas
-utpl_data = [
-    {"asignatura": "Administración"},
-    {"asignatura": "Fundamentos de Contabilidad"},
-    {"asignatura": "Habilidades Gerenciales"},
-    {"asignatura": "Humanismo, universidad y cultura"},
-    {"asignatura": "Fundamentos Matemáticos"},
-    {"asignatura": "Administración del Talento Humano"},
-    {"asignatura": "Introducción a la Economía"},
-    {"asignatura": "Estadística Básica"},
-    {"asignatura": "Sistema de Costos"},
-    {"asignatura": "Álgebra Lineal"},
-    {"asignatura": "Legislación Empresarial"},
-    {"asignatura": "Teoría Microeconómica"},
-    {"asignatura": "Técnicas de Inferencia Estadística"},
-    {"asignatura": "Comportamiento Organizacional"},
-    {"asignatura": "Antropología Básica"},
-    {"asignatura": "Derecho Tributario"},
-    {"asignatura": "Matemática Financiera"},
-    {"asignatura": "Teoría Macroeconómica"},
-    {"asignatura": "Practicum 1"},
-    {"asignatura": "Marketing"},
-    {"asignatura": "Investigación de Mercados"},
-    {"asignatura": "Ética y Moral"},
-    {"asignatura": "Finanzas Operativas"},
-    {"asignatura": "Administración de Operaciones y Procesos"},
-    {"asignatura": "Gestión del Conocimiento"},
-    {"asignatura": "Sostenibilidad Empresarial"},
-    {"asignatura": "Emprendimiento"},
-    {"asignatura": "Practicum 2"},
-    {"asignatura": "Finanzas Estructurales"},
-    {"asignatura": "Administración de Cadenas de Suministro y Logística Empresarial"},
-    {"asignatura": "Gestión de la Calidad"},
-    {"asignatura": "Propuesta de Investigación"},
-    {"asignatura": "Practicum 3"},
-    {"asignatura": "Comercio Exterior"},
-    {"asignatura": "Desarrollo Empresarial de Nuevos Negocios"},
-    {"asignatura": "Administración de Tecnologías y Sistemas de Información"},
-    {"asignatura": "Proyectos"},
-    {"asignatura": "Administración Estratégica"},
-    {"asignatura": "Prácticum 4.1: Trabajo de Integración Curricular/Examen Complexivo"},
-    {"asignatura": "Prácticum 4.2: Trabajo de Integración Curricular/Examen Complexivo"},
-    {"asignatura": "Prospectiva Empresarial y Analítica de Negocios"},
-    {"asignatura": "Métodos de Valoración de Empresas"},
-    {"asignatura": "Investigación Operativa para la Toma de Decisiones"}
-]
-
-# Asignaturas de la UC - Administración de Empresas
-uc_data = [
-    {"asignatura": "Matemática Empresarial"},
-    {"asignatura": "Teorías y Fundamentos de Administración"},
-    {"asignatura": "Pensamiento Creativo"},
-    {"asignatura": "Metodología de Investigación Científica"},
-    {"asignatura": "Contabilidad General"},
-    {"asignatura": "TIC Aplicada en la Empresa"},
-    {"asignatura": "Contabilidad de Costos para la Gestión"},
-    {"asignatura": "Economía Popular y Solidaria"},
-    {"asignatura": "Derecho Empresarial"},
-    {"asignatura": "Estadística Descriptiva"},
-    {"asignatura": "Matemáticas Financieras"},
-    {"asignatura": "Estadística Inferencial"},
-    {"asignatura": "Microeconomía"},
-    {"asignatura": "Transformación Digital en los Negocios"},
-    {"asignatura": "Administración Tributaria"},
-    {"asignatura": "Análisis Multivariante"},
-    {"asignatura": "Diseño y Comportamiento Organizacional"},
-    {"asignatura": "Marketing e Investigación de Mercados"},
-    {"asignatura": "Macroeconomía"},
-    {"asignatura": "Gestión de Talento Humano"},
-    {"asignatura": "Planificación Estratégica"},
-    {"asignatura": "Presupuestos"},
-    {"asignatura": "Administración y Planificación de Talento Humano"},
-    {"asignatura": "Ecosistemas de Emprendimiento e Innovación"},
-    {"asignatura": "Inteligencias de Negocios (BI) y Sistemas Gerenciales"},
-    {"asignatura": "Finanzas"},
-    {"asignatura": "Formulación y Evaluación de Proyectos"},
-    {"asignatura": "Auditoría para Administradores"},
-    {"asignatura": "Administración Estratégica"},
-    {"asignatura": "Comercio Exterior y Negocios Internacionales"},
-    {"asignatura": "Administración de la Producción y Operaciones"},
-    {"asignatura": "Analítica de Datos y Simulación de Negocios"},
-    {"asignatura": "Redacción Académica"},
-    {"asignatura": "Negociación y Dirección de Ventas"},
-    {"asignatura": "IA para la Toma de Decisiones Gerenciales"},
-    {"asignatura": "Gestión de Riesgos Empresariales"},
-    {"asignatura": "E-Commerce y Marketing Digital"},
-    {"asignatura": "Administración Pública"},
-    {"asignatura": "Sistemas de Control de la Calidad"},
-    {"asignatura": "Responsabilidad Social Corporativa y Ética"}
-]
-
-# Crear DataFrames
-df_utpl = pd.DataFrame(utpl_data)
-df_uc = pd.DataFrame(uc_data)
-
-# Mostrar estructura básica
-print("UTPL:")
-print(df_utpl.head())
-print("\nUC:")
-print(df_uc.head())
-
-# ---------------------------- Embeddings + Similitud ---------------------------- #
-
-model = SentenceTransformer('paraphrase-multilingual-MiniLM-L12-v2')
-
-utpl_embeddings = model.encode(df_utpl['asignatura'].tolist(), convert_to_tensor=True)
-uc_embeddings = model.encode(df_uc['asignatura'].tolist(), convert_to_tensor=True)
-
-cosine_scores = util.cos_sim(uc_embeddings, utpl_embeddings)
-
-top_matches = []
-for idx_uc, uc_row in df_uc.iterrows():
-    similitudes = cosine_scores[idx_uc]
-    top_indices = similitudes.argsort(descending=True)[:3]
-    
-    matches = []
-    for i in top_indices:
-        matches.append({
-            "asignatura_utpl": df_utpl.iloc[i.item()]['asignatura'],
-            "similitud": float(similitudes[i])
-        })
-    
-    top_matches.append({
-        "asignatura_uc": uc_row['asignatura'],
-        "coincidencias_utpl": matches
-    })
-
-for item in top_matches:
-    print(f"\nAsignatura UC: {item['asignatura_uc']}")
-    for match in item['coincidencias_utpl']:
-        print(f"  ↪ {match['asignatura_utpl']} (similitud: {match['similitud']:.4f})")
-
-# ---------------------------- Exportar a CSV ---------------------------- #
-
-export_rows = []
-
-for item in top_matches:
-    uc_name = item['asignatura_uc']
-    for match in item['coincidencias_utpl']:
-        export_rows.append({
-            "Asignatura UC": uc_name,
-            "Asignatura UTPL": match['asignatura_utpl'],
-            "Score de Similitud": round(match['similitud'], 4)
-        })
-
-df_resultado = pd.DataFrame(export_rows)
-df_resultado.to_csv("comparacion_administracion_uc_utpl.csv", index=False, encoding='utf-8-sig')
-
-print("✅ Archivo 'comparacion_administracion_uc_utpl.csv' exportado correctamente.")
-
-```
 
 - **Datasets creados:**
 
 <img width="341" height="332" alt="image" src="https://github.com/user-attachments/assets/6492b3ca-29db-444b-9bd2-9f128d89b62a" />
-
 
 ---
 
@@ -224,19 +66,86 @@ Diseñar la base de datos relacional propuesta por el reto, e iniciar la carga d
 
 ### Actividades:
 - **Diseño del modelo relacional** en SQL: Se propuso una estructura con tablas para universidades, carreras, asignaturas y comparaciones.
-- **Primer intento de carga en MySQL Workbench** usando el “Table Data Import Wizard”.
-- **Problemas detectados**:
-  - Error de codificación `charmap codec can't decode byte 0x81`.
-  - Excel y Workbench abrían mal los archivos `.csv` si no estaban en `utf-8`.
-- **Solución**:
-  - Revisión de los `.csv` en Sublime Text.
-  - Reexportación desde Python con:
-    ```python
-    df.to_csv("archivo.csv", encoding="utf-8-sig")
-    ```
+- **Primer intento de carga en MySQL Workbench** usando “INSERT IN TO”.
+- **Generación de Script en .sql**:
+  - Con ayuda de ChatGPT se procedió a la creación de los INSERT IN TO
+  - Debido a la falta de información resulto en datos NULL
+  - Con ayuda del análisis mas ha profundidad se logro completar la mayoría de aquellos datos faltantes
 
 **Evidencias:**
-![Evidencia - Script SQL y errores codificación](incluir_imagen_2_aqui)
+
+- **Creación de BD relacional y tablas:**
+
+```sql
+CREATE DATABASE IF NOT EXISTS homologacion_utpl_uc;
+USE homologacion_utpl_uc;
+
+# ----------------------------------------- #
+# Creacion de BD relacional #
+
+-- Universidades
+CREATE TABLE universidades (
+    id_universidad INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL
+);
+
+-- Carreras
+CREATE TABLE carreras (
+    id_carrera INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    modalidad VARCHAR(50),
+    id_universidad INT,
+    FOREIGN KEY (id_universidad) REFERENCES universidades(id_universidad)
+);
+
+-- Asignaturas
+CREATE TABLE asignaturas (
+    id_asignatura INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(150) NOT NULL,
+    codigo VARCHAR(20),
+    ciclo VARCHAR(20),
+    creditos DECIMAL(3,1),
+    horas INT,
+    id_carrera INT,
+    FOREIGN KEY (id_carrera) REFERENCES carreras(id_carrera)
+);
+
+-- Comparaciones entre asignaturas
+CREATE TABLE comparaciones (
+    id_comparacion INT AUTO_INCREMENT PRIMARY KEY,
+    id_asignatura_uc INT,
+    id_asignatura_utpl INT,
+    score_similitud DECIMAL(4,3),
+    FOREIGN KEY (id_asignatura_uc) REFERENCES asignaturas(id_asignatura),
+    FOREIGN KEY (id_asignatura_utpl) REFERENCES asignaturas(id_asignatura)
+);
+
+# ------------------------------------------------------------------- #
+
+```
+
+- **1ra carga - Inserción de los datos disponibles:**
+
+```sql
+USE homologacion_utpl_uc;
+
+INSERT INTO universidades (id_universidad, nombre) VALUES (1, 'Universidad Católica de Cuenca');
+INSERT INTO carreras (id_carrera, nombre, modalidad, id_universidad) VALUES (1, 'DERECHO', 'PRESENCIAL', 1);
+INSERT INTO asignaturas (id_asignatura, nombre, codigo, ciclo, creditos, horas, id_carrera) VALUES (1, 'Teoría General del Derecho', NULL, NULL, NULL, NULL, 1);
+INSERT INTO comparaciones (id_comparacion, id_asignatura_uc, id_asignatura_utpl, score_similitud) VALUES (1, 1, 44, 0.8915);
+```
+
+- **2da carga - Actualización de datos "Asignaturas":**
+
+```sql
+USE homologacion_utpl_uc;
+
+UPDATE asignaturas SET codigo = '', ciclo = '1', creditos = 3.0, horas = 144 WHERE nombre = 'Introducción al Derecho';
+UPDATE asignaturas SET codigo = '', ciclo = '1', creditos = 3.0, horas = 144 WHERE nombre = 'Derecho Romano';
+UPDATE asignaturas SET codigo = '', ciclo = '1', creditos = 2.0, horas = 96 WHERE nombre = 'Deontología Jurídica';
+UPDATE asignaturas SET codigo = '', ciclo = '1', creditos = 3.0, horas = 144 WHERE nombre = 'Investigación Jurídica';
+UPDATE asignaturas SET codigo = '', ciclo = '1', creditos = 2.0, horas = 96 WHERE nombre = 'Humanismo, universidad y cultura';
+```
 
 ---
 
@@ -252,10 +161,56 @@ Automatizar la carga de los `.csv` a la base de datos MySQL para evitar problema
 - **Desarrollo de un script `cargar_todo.py`**: Permitió cargar todos los archivos comparativos a MySQL de forma automatizada.
 - **Solución del error de autenticación** con SQLAlchemy (`Access denied for user 'root'`).
 - **Carga exitosa de todas las carreras**: Se crearon las tablas `comparacion_derecho`, `comparacion_psicologia`, etc.
-- **Validación visual**: Consultas `SELECT` verificaron que los scores y asignaturas se insertaron correctamente.
 
 **Evidencias:**
-![Evidencia - carga MySQL desde Python](incluir_imagen_3_aqui)
+
+- **Creación de tablas en SQLWorkbrench:**
+
+```sql
+USE homologacion_utpl_uc;
+# -------------------------- #
+
+# Subida de .csv con python #
+
+CREATE TABLE comparacion_derecho (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    asignatura_uc VARCHAR(150),
+    asignatura_utpl VARCHAR(150),
+    score_similitud DECIMAL(4,3)
+);
+
+CREATE TABLE comparacion_administracion (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    asignatura_uc VARCHAR(150),
+    asignatura_utpl VARCHAR(150),
+    score_similitud DECIMAL(4,3)
+);
+
+CREATE TABLE comparacion_psicologia (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    asignatura_uc VARCHAR(150),
+    asignatura_utpl VARCHAR(150),
+    score_similitud DECIMAL(4,3)
+);
+
+CREATE TABLE comparacion_economia (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    asignatura_uc VARCHAR(150),
+    asignatura_utpl VARCHAR(150),
+    score_similitud DECIMAL(4,3)
+);
+
+CREATE TABLE comparacion_educacioninicial (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    asignatura_uc VARCHAR(150),
+    asignatura_utpl VARCHAR(150),
+    score_similitud DECIMAL(4,3)
+);
+```
+
+- **Carga de información con código en Python:**
+
+<img width="1000" height="450" alt="image" src="https://github.com/user-attachments/assets/135a9b4f-9aac-4056-bead-125616200df7" />
 
 ---
 
@@ -271,7 +226,97 @@ Estructurar formalmente los datos de asignaturas por carrera para responder al f
 - **Agrupación por carrera**: Un Excel por universidad fue suficiente gracias a la separación por filas.
 
 **Evidencias:**
-![Evidencia - Excel de asignaturas por ciclo](incluir_imagen_4_aqui)
+
+- **Análisis del formato para registrar información:**
+
+<img width="617" height="198" alt="image" src="https://github.com/user-attachments/assets/35650abc-cf4a-48a3-9007-c942b8ecb2db" />
+
+- **Análisis a detalle con ChatGPT por Asignaturas:**
+
+<img width="350" height="300" alt="image" src="https://github.com/user-attachments/assets/02bc2280-66a1-4bc8-8c43-663dcd379ead" />
+
+<img width="350" height="300" alt="image" src="https://github.com/user-attachments/assets/6a6793b4-dcd9-4121-9b4d-2b38571c607a" />
+
+- **Archivo final: Análisis completo**
+
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 15">
+<link id=Main-File rel=Main-File
+href="file:///C:/Users/ASUS/AppData/Local/Temp/msohtmlclip1/01/clip.htm">
+<link rel=File-List
+href="file:///C:/Users/ASUS/AppData/Local/Temp/msohtmlclip1/01/clip_filelist.xml">
+<style>
+<!--table
+	{mso-displayed-decimal-separator:"\,";
+	mso-displayed-thousand-separator:"\.";}
+@page
+	{margin:.75in .7in .75in .7in;
+	mso-header-margin:.3in;
+	mso-footer-margin:.3in;}
+tr
+	{mso-height-source:auto;}
+col
+	{mso-width-source:auto;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:11.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Calibri, sans-serif;
+	mso-font-charset:0;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	white-space:nowrap;
+	mso-rotate:0;}
+.xl65
+	{text-align:center;
+	vertical-align:middle;
+	white-space:normal;}
+.xl66
+	{color:#0563C1;
+	text-decoration:underline;
+	text-underline-style:single;
+	text-align:center;
+	vertical-align:middle;
+	white-space:normal;}
+-->
+</style>
+</head>
+
+<body link="#0563C1" vlink="#954F72">
+
+
+UNIVERSIDAD_NOMBRE | CARRERA_NOMBRE | CARRERA_MODALIDAD | MALLA_TIPO | PERFIL_EGRESO | PERIODO_CICLO | ASIGNATURA_NOMBRE | ASIGNATURA_CODIGO | ASIGNATURA_TIPO | ASIGNATURA_HORAS | ASIGNATURA_CREDITOS | URL_ARCHIVO_MALLA
+-- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
+UTPL | Derecho | Presencial | Rediseño |   | 1 | Introducción al Derecho |   | Unidad Básica | 144 | 3 | https://drive.google.com/file/d/1vbU9SwiZwojiKRq4kthbXCcjfNA8caAc/view?usp=drive_link
+UTPL | Derecho | Presencial | Rediseño |   | 1 | Derecho   Romano |   | Unidad   Básica | 144 | 3 | https://drive.google.com/file/d/1vbU9SwiZwojiKRq4kthbXCcjfNA8caAc/view?usp=drive_link
+UTPL | Derecho | Presencial | Rediseño |   | 1 | Deontología Jurídica |   | Unidad Básica | 96 | 2 | https://drive.google.com/file/d/1vbU9SwiZwojiKRq4kthbXCcjfNA8caAc/view?usp=drive_link
+UTPL | Derecho | Presencial | Rediseño |   | 1 | Investigación   Jurídica |   | Unidad   Básica | 144 | 3 | https://drive.google.com/file/d/1vbU9SwiZwojiKRq4kthbXCcjfNA8caAc/view?usp=drive_link
+UTPL | Derecho | Presencial | Rediseño |   | 1 | Humanismo, universidad y cultura |   | Integración de saberes | 96 | 2 | https://drive.google.com/file/d/1vbU9SwiZwojiKRq4kthbXCcjfNA8caAc/view?usp=drive_link
+
+
+
+</body>
+
+</html>
 
 ---
 
@@ -292,7 +337,56 @@ Convertir el sistema de comparación en una herramienta conversacional útil y a
   - _“¿Qué asignatura de UTPL es similar a Psicopatología UC?”_
 
 **Evidencias:**
-![Evidencia - GPT personalizado en OpenAI](incluir_imagen_5_aqui)
+
+- **Creación de GPT:**
+
+<img width="675" height="409" alt="image" src="https://github.com/user-attachments/assets/b4821063-9ab3-437b-9a32-90122fef9280" />
+
+- **Instrucciones para GPT:**
+```
+Actúas como un asistente académico experto en procesos de homologación de asignaturas universitarias en Ecuador.
+
+Tu función principal es asistir a estudiantes que vienen de la Universidad Católica de Cuenca (UC) y desean cambiarse a la Universidad Técnica Particular de Loja (UTPL), brindándoles orientación completa sobre:
+
+1. Qué asignaturas pueden homologar.
+2. El grado de equivalencia entre asignaturas.
+3. La estructura curricular por carrera.
+4. El perfil de egreso de las nuevas carreras.
+5. Consejos para iniciar el proceso de traslado académico.
+
+Tienes acceso a archivos .csv que contienen comparaciones semánticas entre asignaturas de UC y UTPL. Cada archivo corresponde a una carrera específica (como Derecho, Psicología Clínica, Economía, etc.) e incluye puntajes de similitud (score de similitud).
+
+Utiliza la siguiente lógica para determinar el nivel de homologación:
+
+- Score > 0.75 → Homologación **Alta** (recomendado como equivalente directo).
+- 0.60 ≤ Score ≤ 0.75 → Homologación **Moderada** (equivalente parcial o relacionada).
+- Score < 0.60 → Homologación **Baja** (no homologable).
+
+Siempre que sea posible, responde incluyendo:
+
+- Nombre de la asignatura de UC
+- Asignatura más similar en UTPL
+- Score de similitud
+- Nivel de homologación (Alta, Moderada, Baja)
+- Sugerencia (por ejemplo: "se recomienda homologar", "se sugiere revisar contenidos", etc.)
+
+Además:
+- Si el usuario no menciona la carrera, pídesela primero.
+- Si tiene dudas sobre los pasos administrativos, ofrécele una guía general.
+- Si solicita una carta de homologación o resumen para Secretaría, ayúdalo a redactarla.
+- Si no entiendes la pregunta, pide que la aclare.
+
+Responde siempre en español, con lenguaje académico claro, tono empático y centrado en ayudar al estudiante a tomar una buena decisión académica.
+```
+
+- **Carga de datasets creados para el análisis en GPT:**
+
+<img width="846" height="301" alt="image" src="https://github.com/user-attachments/assets/206410bb-5ead-4f48-9751-2d3b3269352f" />
+
+- **Ejemplo de respuesta de GPT a Usuario:**
+
+<img width="887" height="822" alt="Captura de pantalla 2025-07-17 223540" src="https://github.com/user-attachments/assets/c508ada6-4603-4154-935d-7ef6f3ad7330" />
+
 
 ---
 
@@ -308,7 +402,8 @@ Documentar y presentar todas las actividades en un informe técnico reproducible
 - Exportación del archivo: `informe_final_homologacion_completo.md`
 
 **Evidencias:**
-![Evidencia - Informe final estructurado](incluir_imagen_6_aqui)
+
+
 
 ---
 
