@@ -2,7 +2,8 @@
 
 ## Proyecto: Análisis y Comparación de Mallas Curriculares entre UC y UTPL
 **Duración Total:** 32 horas  
-**Fechas:** Sábado 12 de julio al Jueves 17 de julio de 2025
+**Fechas:** Sábado 12 de julio al Jueves 17 de julio de 2025    
+**Link de Google Drive (Archivos):** [Repositorio archivos](https://drive.google.com/drive/folders/1qoOX3S-sEZwIOowJPYeFABwHoypeq6D6?usp=sharing)
 
 ---
 
