@@ -71,6 +71,7 @@ Diseñar la base de datos relacional propuesta por el reto, e iniciar la carga d
   - Con ayuda de ChatGPT se procedió a la creación de los INSERT IN TO
   - Debido a la falta de información resulto en datos NULL
   - Con ayuda del análisis mas ha profundidad se logro completar la mayoría de aquellos datos faltantes
+  - Generación de comando SQL para consultas importantes
 
 **Evidencias:**
 
@@ -146,6 +147,23 @@ UPDATE asignaturas SET codigo = '', ciclo = '1', creditos = 2.0, horas = 96 WHER
 UPDATE asignaturas SET codigo = '', ciclo = '1', creditos = 3.0, horas = 144 WHERE nombre = 'Investigación Jurídica';
 UPDATE asignaturas SET codigo = '', ciclo = '1', creditos = 2.0, horas = 96 WHERE nombre = 'Humanismo, universidad y cultura';
 ```
+
+- **Consultas SQL sobre las comparaciones:**
+
+```sql
+-- Consultas SQL --
+-- 0. Visualizar Info de similitud 
+
+SELECT 
+    c.id_comparacion,
+    a_uc.nombre AS asignatura_uc,
+    a_utpl.nombre AS asignatura_utpl,
+    c.score_similitud
+FROM comparaciones c
+JOIN asignaturas a_uc ON c.id_asignatura_uc = a_uc.id_asignatura
+JOIN asignaturas a_utpl ON c.id_asignatura_utpl = a_utpl.id_asignatura;
+```
+<img width="772" height="441" alt="image" src="https://github.com/user-attachments/assets/bfb4d01a-8f54-4c1b-89cf-f39b41a4e3dc" />
 
 ---
 
